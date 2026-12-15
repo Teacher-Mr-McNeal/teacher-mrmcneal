@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Topic Template [fillable]</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #111; background: #e9e9e9; margin: 0; padding: 20px 12px; }
+  .page { background: #fff; max-width: 780px; margin: 0 auto; border: 1px solid #000; }
+  .titlebar { background: #000; color: #fff; text-align: center; padding: 10px 12px; }
+  .titlebar input { background: #000; color: #fff; border: none; outline: none; width: 100%; text-align: center; font: bold 18px Arial, Helvetica, sans-serif; letter-spacing: .3px; }
+  .titlebar input:focus { border-bottom: 1px dashed #aaa; }
+  .sec { padding: 10px 14px; border-top: 1px solid #000; }
+  .center { text-align: center; }
+  .lbl { font-weight: bold; letter-spacing: .4px; }
+  .line { margin: 4px 0; }
+  input, textarea { font: inherit; color: inherit; border: none; border-bottom: 1px dotted #888; background: transparent; padding: 1px 3px; outline: none; }
+  input:focus, textarea:focus { background: #fffbe0; }
+  input.s { width: 110px; text-align: center; }
+  input.m { width: 300px; text-align: center; }
+  input.x { width: 48px; text-align: center; }
+  input.t { width: 100px; }
+  input.fill { width: 100%; }
+  textarea { width: 100%; resize: vertical; border: 1px dotted #888; border-radius: 2px; padding: 3px 4px; }
+  ul.bul { margin: 4px 0 0 0; padding-left: 22px; }
+  ul.bul li { margin: 3px 0; }
+  table.grid { width: 100%; border-collapse: collapse; border-top: 1px solid #000; }
+  table.grid > tbody > tr > td { border: 1px solid #000; vertical-align: top; padding: 8px 10px; }
+  table.grid td.w50 { width: 50%; }
+  table.grid td.w50 div { margin: 6px 0; }
+  table.grid td.w50 textarea { min-height: 0; }
+  textarea.grow { display: block; min-height: 0; }
+  table.agenda { width: 100%; border-collapse: collapse; border-top: 1px solid #000; }
+  table.agenda th, table.agenda td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-align: left; }
+  table.agenda th { background: #d9d9d9; font-size: 11.5px; letter-spacing: .4px; }
+  table.agenda td input.fill { border-bottom: 1px dotted #888; }
+  table.sub { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  table.sub th, table.sub td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+  table.sub th { background: #f2f2f2; text-align: center; font-size: 11.5px; }
+  table.sub textarea { min-height: 0; border: none; border-bottom: 1px dotted #888; border-radius: 0; padding: 2px; }
+  .toolbar { max-width: 780px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn { background: #000; color: #fff; border: none; padding: 9px 14px; border-radius: 4px; cursor: pointer; font: bold 13px Arial, sans-serif; }
+  .btn.alt { background: #fff; color: #000; border: 1px solid #000; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  #status { font-size: 12.5px; color: #333; margin-left: 4px; }
+  #driveLink { display: none; font-weight: bold; }
+  details.setup { max-width: 780px; margin: 14px auto 0; background: #fff; padding: 10px 14px; border: 1px solid #bbb; font-size: 12px; line-height: 1.5; }
+  details.setup code { background: #f1f1f1; padding: 1px 4px; }
+  .howto { max-width: 780px; margin: 0 auto 14px; background: #fff8d6; border: 1px solid #c9b458; padding: 10px 14px; font-size: 13px; line-height: 1.5; }
+  .howto b { display: block; margin-bottom: 4px; font-size: 14px; }
+
+  @media print {
+    .noprint { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .page { border: none; max-width: none; }
+    .titlebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .titlebar input { background: #000 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.agenda th, table.sub th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    input, textarea { border: none !important; background: transparent !important; }
+    textarea { resize: none; }
+    tr, td, th { page-break-inside: avoid; }
+    @page { size: letter; margin: 0.4in; }
+  }
+</style>
+</head>
+<body>
+
+<div class="howto noprint" id="howto">
+  <b>How to use this agenda</b>
+  Type into any box on the agenda below. Your entries are saved in this browser as you go.
+  When you're done, use <b style="display:inline;font-size:13px">Print / Save as PDF</b> to print or save a copy, or <b style="display:inline;font-size:13px">Send to Google Drive</b> to save a PDF to your Drive.
+  The buttons and this box are not part of the printed or saved document.
+</div>
+
+<div class="page" id="page">
+
+  <div class="titlebar">
+    <input id="title" type="text" value="Agenda Topic Template [fillable]" aria-label="Template title">
+  </div>
+
+  <div class="sec center">
+    <div class="lbl">MEETING AGENDA</div>
+    <div class="line">
+      <input class="s" id="date" type="date" aria-label="Date">
+      &nbsp;
+      <input class="x t" style="width:90px" type="time" aria-label="Start time">
+      &nbsp;&ndash;&nbsp;
+      <input class="x t" style="width:90px" type="time" aria-label="End time">
+    </div>
+    <div class="line"><input class="m" type="text" placeholder="location" aria-label="Location"></div>
+  </div>
+
+  <table class="grid">
+    <tr>
+      <td class="w50">
+        <span class="lbl">TOPIC:</span>
+        <textarea id="topic" class="grow" rows="1" aria-label="Topic (grows as you type; drag the corner to resize)"></textarea>
+      </td>
+      <td class="w50">
+        <div><span class="lbl">Attendees:</span><textarea class="attendees grow" rows="1" aria-label="Attendees (press Enter for a new line)"></textarea></div>
+        <div><span class="lbl">Facilitator:</span> <input class="fill" type="text" aria-label="Facilitator"></div>
+        <div><span class="lbl">Note taker:</span> <input class="fill" type="text" aria-label="Note taker"></div>
+        <div><span class="lbl">Timekeeper:</span> <input class="fill" type="text" aria-label="Timekeeper"></div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="sec">
+    <div class="lbl">MEETING OBJECTIVES:</div>
+    <textarea class="bulleted grow" rows="1" aria-label="Meeting objectives (press Enter for a new line)">• objective 1
+• objective 2
+• objective 3</textarea>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">TO PREPARE FOR THIS MEETING, PLEASE:</div>
+    <ul class="bul">
+      <li>
+        Read this agenda (optional) and reply to
+        <input class="t" type="text" placeholder="name" aria-label="Reply to">
+        with feedback by
+        <input class="t" type="date" aria-label="Feedback due date">
+      </li>
+      <li><input class="fill" type="text" placeholder="other pre-work task" aria-label="Other pre-work task"></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <span class="lbl">Schedule</span>
+    <input class="x" type="text" placeholder="XX" aria-label="Total minutes"> minutes
+  </div>
+
+  <table class="agenda">
+    <thead>
+      <tr>
+        <th style="width:14%">TIME</th>
+        <th style="width:12%">MINUTES</th>
+        <th>ACTIVITY</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 1 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 1 minutes"></td>
+        <td><textarea class="grow" rows="1" aria-label="Row 1 activity">Check-in and review meeting objectives</textarea></td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 2 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 2 minutes"></td>
+        <td><textarea class="grow" rows="1" aria-label="Row 2 activity">Review next steps from our previous meeting</textarea></td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 3 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 3 minutes"></td>
+        <td>
+          <textarea class="grow" rows="1" aria-label="Row 3 activity">Review Went Well / Improve from our previous meeting</textarea>
+          <table class="sub">
+            <thead><tr><th>Went Well</th><th>Improve</th></tr></thead>
+            <tbody><tr>
+              <td><textarea class="grow" rows="1" aria-label="Previous went well"></textarea></td>
+              <td><textarea class="grow" rows="1" aria-label="Previous improve"></textarea></td>
+            </tr></tbody>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 4 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 4 minutes"></td>
+        <td><textarea class="grow" rows="1" placeholder="objective 1" aria-label="Row 4 activity"></textarea></td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 5 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 5 minutes"></td>
+        <td><textarea class="grow" rows="1" placeholder="objective 2" aria-label="Row 5 activity"></textarea></td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 6 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 6 minutes"></td>
+        <td><textarea class="grow" rows="1" placeholder="objective 3" aria-label="Row 6 activity"></textarea></td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 7 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 7 minutes"></td>
+        <td><textarea class="grow" rows="1" aria-label="Row 7 activity">Review next steps</textarea></td>
+      </tr>
+      <tr>
+        <td><input class="fill" type="text" placeholder="X:XX-X:XX" aria-label="Row 8 time"></td>
+        <td><input class="fill" type="text" placeholder="X" aria-label="Row 8 minutes"></td>
+        <td>
+          <textarea class="grow" rows="1" aria-label="Row 8 activity">Assess what worked well and what we would change</textarea>
+          <table class="sub">
+            <thead><tr><th>Went Well</th><th>Improve</th></tr></thead>
+            <tbody><tr>
+              <td><textarea class="grow" rows="1" aria-label="Closing went well"></textarea></td>
+              <td><textarea class="grow" rows="1" aria-label="Closing improve"></textarea></td>
+            </tr></tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div class="toolbar noprint">
+  <button class="btn" onclick="track('used-print'); window.print()">Print / Save as PDF</button>
+  <button class="btn" id="driveBtn" onclick="track('used-drive-click'); sendToDrive()">Send to Google Drive</button>
+  <button class="btn alt" onclick="clearForm()">Clear form</button>
+  <span id="status" role="status"></span>
+  <a id="driveLink" target="_blank" rel="noopener">Open saved file</a>
+</div>
+
+<details class="setup noprint">
+  <summary><b>Google Drive setup (one time)</b></summary>
+  <p>Printing and Save as PDF work from any copy of this file, offline. The Drive button needs a Google OAuth client ID:</p>
+  <ol>
+    <li>In Google Cloud Console, create a project and enable the <b>Google Drive API</b>.</li>
+    <li>Under Google Auth Platform, configure the consent screen (External, add yourself as a test user).</li>
+    <li>Create credentials: <b>OAuth client ID</b>, type <b>Web application</b>. Add the origin where you open this file (for example <code>https://yourname.github.io</code>). A file opened straight from your computer (<code>file://</code>) cannot be authorized.</li>
+    <li>Paste the client ID into the <code>CLIENT_ID</code> line in the script at the bottom of this file.</li>
+  </ol>
+  <p>Files are saved to the top level of My Drive as PDFs. The app only touches files it created (<code>drive.file</code> scope). Some school accounts block third-party sign-ins, so check with IT first.</p>
+</details>
+
+<!-- Usage counter (GoatCounter, cookie-free). Replace YOURCODE with your GoatCounter code. Only you can see the dashboard. -->
+<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="onGisLoaded()"></script>
+
+<script>
+  // ---- Settings ----
+  const CLIENT_ID = 'PASTE_YOUR_OAUTH_CLIENT_ID_HERE.apps.googleusercontent.com';
+
+  // ---- Bulleted lists (Attendees, Objectives): Enter starts a new bulleted line ----
+  document.querySelectorAll('textarea.attendees, textarea.bulleted').forEach((box) => {
+    box.addEventListener('focus', () => {
+      if (!box.value.trim()) box.value = '• ';
+    });
+    box.addEventListener('blur', () => {
+      if (box.value.trim() === '•') box.value = '';
+    });
+    box.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.shiftKey) return;
+      e.preventDefault();
+      const start = box.selectionStart;
+      const end = box.selectionEnd;
+      const insert = '\n• ';
+      box.value = box.value.slice(0, start) + insert + box.value.slice(end);
+      box.selectionStart = box.selectionEnd = start + insert.length;
+      grow(box);
+      saveDraft();
+    });
+  });
+
+  // ---- Autosave in this browser ----
+  const KEY = 'agendaTopicTemplate:v1';
+  const fields = () => [...document.querySelectorAll('#page input, #page textarea')];
+  function saveDraft() {
+    try { localStorage.setItem(KEY, JSON.stringify(fields().map(f => f.value))); } catch (e) {}
+  }
+  function restoreDraft() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (Array.isArray(saved)) fields().forEach((f, i) => { if (saved[i] !== undefined) f.value = saved[i]; });
+    } catch (e) {}
+  }
+  // Grow each text box to fit its text; the corner handle still lets users resize it.
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  document.addEventListener('input', (e) => {
+    if (e.target.tagName === 'TEXTAREA') grow(e.target);
+    saveDraft();
+  });
+  document.addEventListener('change', saveDraft);
+  restoreDraft();
+  document.querySelectorAll('#page textarea').forEach(grow);
+
+  function clearForm() {
+    if (!confirm('Clear every field on this agenda?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  }
+
+  // ---- Status ----
+  function setStatus(msg) { document.getElementById('status').textContent = msg; }
+
+  // ---- Usage counter (counts only; no names or content are sent) ----
+  function track(name) {
+    try { window.goatcounter && window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+  }
+  track('opened');
+
+  // ---- Google Drive ----
+  let tokenClient = null;
+  let accessToken = null;
+
+  function onGisLoaded() {
+    if (CLIENT_ID.startsWith('PASTE') || !window.google) return;
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: (resp) => {
+        if (resp.error) { setStatus('Google sign-in was not completed.'); return; }
+        accessToken = resp.access_token;
+        uploadToDrive();
+      }
+    });
+  }
+
+  function sendToDrive() {
+    if (CLIENT_ID.startsWith('PASTE')) {
+      setStatus('Drive is not set up yet. See the setup note below.');
+      return;
+    }
+    if (!tokenClient) { setStatus('Google sign-in is still loading. Try again in a moment.'); return; }
+    if (accessToken) uploadToDrive();
+    else tokenClient.requestAccessToken();
+  }
+
+  // Build a print-ready copy with typed values shown as plain text, then render it to PDF.
+  async function makePdf() {
+    const src = document.getElementById('page');
+    const clone = src.cloneNode(true);
+    clone.querySelectorAll('input, textarea').forEach(f => {
+      const s = document.createElement('div');
+      s.textContent = f.value;
+      s.style.whiteSpace = 'pre-wrap';
+      s.style.minHeight = '1em';
+      f.replaceWith(s);
+    });
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'position:absolute;left:-10000px;top:0;width:7.5in;background:#fff;';
+    wrap.appendChild(clone);
+    document.body.appendChild(wrap);
+    try {
+      const worker = html2pdf().set({
+        margin: [0.4, 0.4, 0.4, 0.4],
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+      }).from(clone).toPdf();
+      const pdf = await worker.get('pdf');
+      return pdf.output('blob');
+    } finally {
+      wrap.remove();
+    }
+  }
+
+  async function uploadToDrive() {
+    try {
+      setStatus('Creating PDF...');
+      const pdfBlob = await makePdf();
+      setStatus('Uploading to Google Drive...');
+      const topic = document.getElementById('topic').value.trim() || 'Untitled';
+      const date = document.getElementById('date').value || new Date().toISOString().slice(0, 10);
+      const meta = { name: `Agenda - ${topic} - ${date}.pdf`, mimeType: 'application/pdf' };
+
+      const body = new FormData();
+      body.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+      body.append('file', pdfBlob);
+
+      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + accessToken },
+        body
+      });
+      if (res.status === 401) {
+        accessToken = null;
+        setStatus('Your Google session expired. Click Send to Google Drive again.');
+        return;
+      }
+      if (!res.ok) throw new Error('Drive returned ' + res.status);
+      const file = await res.json();
+      const link = document.getElementById('driveLink');
+      link.href = file.webViewLink;
+      link.style.display = 'inline';
+      setStatus('Saved to Google Drive.');
+      track('used-drive-saved');
+    } catch (e) {
+      setStatus('Could not save to Drive: ' + e.message);
+    }
+  }
+</script>
+</body>
+</html>
