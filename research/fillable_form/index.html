@@ -68,7 +68,7 @@
 
 <div class="howto noprint" id="howto">
   <b>How to use this agenda</b>
-  Type into any box on the agenda below. Your entries are saved in this browser as you go.
+  Type into any box on the agenda below. Your entries stay on this page while it is open. Refreshing or reopening the link starts a blank agenda.
   When you're done, use <b style="display:inline;font-size:13px">Print / Save as PDF</b> to print or save a copy, or <b style="display:inline;font-size:13px">Send to Google Drive</b> to save a PDF to your Drive.
   The buttons and this box are not part of the printed or saved document.
 </div>
@@ -253,26 +253,23 @@
     });
   });
 
-  // ---- Autosave in this browser ----
+  // ---- No saved drafts: every load starts blank ----
   const KEY = 'agendaTopicTemplate:v1';
-  const fields = () => [...document.querySelectorAll('#page input, #page textarea')];
-  function saveDraft() {
-    try { localStorage.setItem(KEY, JSON.stringify(fields().map(f => f.value))); } catch (e) {}
-  }
-  function restoreDraft() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (Array.isArray(saved)) fields().forEach((f, i) => { if (saved[i] !== undefined) f.value = saved[i]; });
-    } catch (e) {}
-  }
+  try { localStorage.removeItem(KEY); } catch (e) {}   // clear any old saved draft
+  function saveDraft() {}     // intentionally does nothing
+  function restoreDraft() {}  // intentionally does nothing
+
+  // Stop the browser from re-filling fields on refresh
+  document.querySelectorAll('#page input, #page textarea').forEach(f => f.setAttribute('autocomplete', 'off'));
+
+  // If the browser restores the page from its back/forward cache, reload it blank
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
   // Grow each text box to fit its text; the corner handle still lets users resize it.
   function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
   document.addEventListener('input', (e) => {
     if (e.target.tagName === 'TEXTAREA') grow(e.target);
-    saveDraft();
   });
-  document.addEventListener('change', saveDraft);
-  restoreDraft();
   document.querySelectorAll('#page textarea').forEach(grow);
 
   function clearForm() {
